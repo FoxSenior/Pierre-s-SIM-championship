@@ -145,29 +145,24 @@ const localBrandAssets={
  'mini':{src:'https://cdn.simpleicons.org/mini/FFFFFF?viewbox=auto',className:'is-white-mark is-mini'}
 };
 function createBrandLogo(code,extraClass=''){
- const brand=favoriteBrandInfo(code);
- if(!brand)return null;
- const img=document.createElement('img');
- const local=localBrandAssets[code];
+ const brand=favoriteBrandInfo(code);if(!brand)return null;
+ const img=document.createElement('img'),local=localBrandAssets[code];
  img.className='brand-logo-small'+(brand[5]==='wordmark'?' is-wordmark':'')+(code==='porsche'?' is-crest':'')+(code==='mini'?' is-white-mark':'')+(local?' '+local.className:'')+(extraClass?' '+extraClass:'');
- img.alt=brand[1];img.title=brand[1];img.dataset.brandCode=code;img.loading='eager';img.decoding='async';img.draggable=false;
- img.style.background='transparent';
+ img.alt=brand[1];img.title=brand[1];img.dataset.brandCode=code;img.loading='eager';img.decoding='async';img.draggable=false;img.style.background='transparent';
+ let src='';
  if(code==='porsche'){
   if(!porscheCrestPromise)porscheCrestPromise=fetch('assets/porsche-crest.webp.b64',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('No se pudo cargar el escudo Porsche');return r.text()}).then(b64=>'data:image/webp;base64,'+b64.trim());
-  porscheCrestPromise.then(src=>{img.src=src}).catch(err=>{console.warn(err);img.src='https://cdn.simpleicons.org/porsche/D8A969?viewbox=auto'});
- }else if(local){
-  img.src=local.src;
- }else if(inlineBrandLogos[code]){
-  img.src=inlineBrandLogos[code];
- }else if(brand[4]){
-  img.src=brand[4];
- }else if(brand[2]){
-  const slug=brand[2],hex=brand[3]||'FFFFFF';
-  img.src='https://cdn.simpleicons.org/'+slug+'/'+hex+'?viewbox=auto';
- }else{
-  img.style.display='none';
- }
- img.onerror=()=>{img.style.display='none';img.title=brand[1]+' · logo no disponible';};
+  porscheCrestPromise.then(value=>{img.src=value}).catch(err=>{console.warn(err);img.src='https://cdn.simpleicons.org/porsche/D8A969?viewbox=auto'});
+ }else if(local)src=local.src;
+ else if(inlineBrandLogos[code])src=inlineBrandLogos[code];
+ else if(brand[4])src=brand[4];
+ else if(brand[2])src='https://cdn.simpleicons.org/'+brand[2]+'/'+(brand[3]||'FFFFFF')+'?viewbox=auto';
+ img.onerror=()=>{
+  if(code==='porsche'){img.onerror=null;img.src='https://cdn.simpleicons.org/porsche/D8A969?viewbox=auto';return}
+  if(brand[2]&&!img.dataset.fallbackUsed){img.dataset.fallbackUsed='1';const white=local&&local.className.includes('is-white-mark');img.src='https://cdn.simpleicons.org/'+brand[2]+'/'+(white?'FFFFFF':(brand[3]||'FFFFFF'))+'?viewbox=auto';return}
+  img.style.display='none';img.title=brand[1]+' · logo no disponible';
+ };
+ if(src)img.src=src;
  return img;
 }
 function appendBrandMark(node,code){
@@ -201,10 +196,12 @@ function renderPodium(a){
    const displayTime=i===0?format(d.ms):gap(d.ms-a[0].ms);
    card.innerHTML='<div class="podium-photo"><span class="photo-placeholder">PHOTO P'+(i+1)+'</span><div class="podium-number">'+(i+1)+'</div><div class="podium-time">'+displayTime+'</div></div><div class="podium-body"><div class="podium-name"></div></div>';
    appendPodiumName(card.querySelector('.podium-name'),d);
-   if(i===0&&d.favorite_brand){
+   if(i===0&&d){
+    const winningBrand=d.favorite_brand||'porsche';
     const teamLogo=document.createElement('div');teamLogo.className='podium-team-logo';
-    const logo=createBrandLogo(d.favorite_brand,'podium-winner-logo');if(logo)teamLogo.appendChild(logo);
+    teamLogo.setAttribute('aria-label','Equipo ganador: '+(favoriteBrandInfo(winningBrand)?.[1]||'Porsche'));
     card.querySelector('.podium-body').appendChild(teamLogo);
+    const logo=createBrandLogo(winningBrand,'podium-winner-logo');if(logo)teamLogo.appendChild(logo);
    }
    if(d.photo_path){
     const photo=card.querySelector('.podium-photo'),placeholder=photo.querySelector('.photo-placeholder');
