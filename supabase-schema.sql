@@ -1,4 +1,4 @@
--- Pierre's SIM Championship: schema for fresh installs and safe upgrade.
+-- Pierre's SIM Championship: schema for fresh installs and safe upgrades.
 create extension if not exists pgcrypto;
 
 create table if not exists public.championship_settings (
@@ -9,12 +9,10 @@ create table if not exists public.championship_settings (
   silverstone_car text not null default 'GT3',
   updated_at timestamptz not null default now()
 );
-
 alter table public.championship_settings
   add column if not exists silverstone_track text not null default 'Silverstone Circuit';
 alter table public.championship_settings
   add column if not exists silverstone_car text not null default 'GT3';
-
 insert into public.championship_settings(id,track,car,silverstone_track,silverstone_car)
 values(1,'Autodromo Nazionale Monza','Porsche 718 Cayman GT4 Clubsport','Silverstone Circuit','GT3')
 on conflict(id) do nothing;
@@ -22,20 +20,33 @@ on conflict(id) do nothing;
 create table if not exists public.drivers (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 32),
+  surname text not null default '' check (char_length(surname) <= 48),
   best_ms integer not null check (best_ms > 0),
-  country text not null check(country in ('es','ar')),
+  country text not null check (country ~ '^[a-z]{2}$'),
   region text,
   series text not null default 'monza',
   created_at timestamptz not null default now(),
   constraint driver_region_rule check (
-    (country='es' and region is not null) or (country='ar' and region is null)
+    (country='es' and region is not null) or (country<>'es' and region is null)
   ),
   constraint drivers_series_rule check (series in ('monza','silverstone'))
 );
 
--- Safe upgrade for an existing installation: all existing laps become Monza records.
-alter table public.drivers
-  add column if not exists series text not null default 'monza';
+-- Safe upgrade for an existing database; current drivers remain Monza records.
+alter table public.drivers add column if not exists surname text not null default '';
+alter table public.drivers add column if not exists series text not null default 'monza';
+alter table public.championship_settings
+  add column if not exists silverstone_track text not null default 'Silverstone Circuit';
+alter table public.championship_settings
+  add column if not exists silverstone_car text not null default 'GT3';
+
+alter table public.drivers drop constraint if exists drivers_country_check;
+alter table public.drivers drop constraint if exists drivers_country_iso_code;
+alter table public.drivers add constraint drivers_country_iso_code check (country ~ '^[a-z]{2}$');
+alter table public.drivers drop constraint if exists driver_region_rule;
+alter table public.drivers add constraint driver_region_rule check (
+  (country='es' and region is not null) or (country<>'es' and region is null)
+);
 
 do $$ begin
   if not exists (
