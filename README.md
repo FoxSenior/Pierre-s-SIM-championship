@@ -15,6 +15,7 @@ Standalone iRacing hot-lap leaderboard with three separate championships:
 
 ## Features
 - Independent Monza GT4, Silverstone GT3 and Red Bull Ring F3 rankings.
+- A discreet F1 historical archive inside the admin panel, with separate records and its own editor.
 - Separate best laps, gaps, top-three podiums, portrait photos, driver neon colours, favourite manufacturer/team badges, settings, exports and clear-ranking actions for each series.
 - Red Bull Ring map is stored locally at `assets/red-bull-ring.svg`; the other two supplied track-map assets remain unchanged.
 - The admin can upload JPG, PNG or WebP driver portraits (maximum 5 MB) from the participant editor. Files are stored in the public `driver-photos` bucket; only admin can upload, replace or delete.
