@@ -22,6 +22,7 @@ create table if not exists public.drivers (
   name text not null check (char_length(name) between 1 and 32),
   surname text not null default '' check (char_length(surname) <= 48),
   photo_path text,
+  favorite_brand text,
   podium_color text not null default '#00e5ff' check (podium_color ~ '^#[0-9A-Fa-f]{6}  best_ms integer not null check (best_ms > 0),
   country text not null check (country ~ '^[a-z]{2}$'),
   region text,
@@ -36,6 +37,7 @@ create table if not exists public.drivers (
 -- Safe upgrade for an existing database; current drivers remain Monza records.
 alter table public.drivers add column if not exists surname text not null default '';
 alter table public.drivers add column if not exists photo_path text;
+alter table public.drivers add column if not exists favorite_brand text;
 alter table public.drivers add column if not exists podium_color text not null default '#00e5ff';
 alter table public.drivers add column if not exists series text not null default 'monza';
 alter table public.championship_settings
