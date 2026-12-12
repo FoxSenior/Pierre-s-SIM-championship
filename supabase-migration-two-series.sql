@@ -63,3 +63,26 @@ for delete to authenticated
 using (bucket_id='driver-photos' and (auth.jwt()->>'email')='foxseniorty@gmail.com');
 
 notify pgrst, 'reload schema';
+
+
+-- Third championship: Formula 3 at the Red Bull Ring.
+-- Existing Monza GT4 and Silverstone GT3 lap records are preserved.
+alter table public.championship_settings
+  add column if not exists formula3_track text not null default 'Red Bull Ring';
+alter table public.championship_settings
+  add column if not exists formula3_car text not null default 'Dallara F3';
+
+update public.championship_settings
+set formula3_track = 'Red Bull Ring'
+where id = 1 and (formula3_track is null or btrim(formula3_track) = '');
+update public.championship_settings
+set formula3_car = 'Dallara F3'
+where id = 1 and (formula3_car is null or btrim(formula3_car) = '');
+
+-- Allow all three championship identifiers in the same drivers table.
+alter table public.drivers drop constraint if exists drivers_series_rule;
+alter table public.drivers
+  add constraint drivers_series_rule
+  check (series in ('monza','silverstone','formula3'));
+
+notify pgrst, 'reload schema';
