@@ -34,6 +34,7 @@ notify pgrst, 'reload schema';
 
 -- Driver photo uploads: public reads, admin-only writes.
 alter table public.drivers add column if not exists photo_path text;
+alter table public.drivers add column if not exists favorite_brand text;
 alter table public.drivers add column if not exists podium_color text not null default '#00e5ff';
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
