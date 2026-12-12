@@ -62,7 +62,7 @@ alter table public.drivers
 alter table public.drivers drop constraint if exists drivers_series_rule;
 alter table public.drivers
   add constraint drivers_series_rule
-  check (series in ('monza','silverstone','formula3'));
+  check (series in ('monza','silverstone','formula3','f1-archive'));
 
 alter table public.championship_settings enable row level security;
 alter table public.drivers enable row level security;
