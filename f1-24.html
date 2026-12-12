@@ -53,7 +53,7 @@
 .brand-logo-small.is-land-rover{width:58px;height:38px}
 .brand-logo-small.is-lexus{width:60px;height:30px}
 .brand-logo-small.is-lotus{width:44px;height:44px;filter:none}
-.podium-card.p1 .podium-name{width:auto;flex:1}
+.podium-card:not(.empty-card) .podium-name{width:auto;flex:1;min-width:0}
 .podium-team-logo{flex:0 0 76px;width:76px;height:68px;margin-left:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .podium-team-logo .brand-logo-small{width:70px;height:62px;max-width:100%;margin:0 auto}
 .podium-team-logo .brand-logo-small.is-white-mark{filter:brightness(0) invert(1)}
@@ -254,8 +254,13 @@ function renderPodium(a){
    const displayTime=i===0?format(d.ms):gap(d.ms-a[0].ms);
    card.innerHTML='<div class="podium-photo"><span class="photo-placeholder">PHOTO P'+(i+1)+'</span><div class="podium-number">'+(i+1)+'</div><div class="podium-time">'+displayTime+'</div></div><div class="podium-body"><div class="podium-name"></div></div>';
    appendPodiumName(card.querySelector('.podium-name'),d);
-   if(i===0){
-    const winningBrand=d.favorite_brand||'porsche';const teamLogo=document.createElement('div');teamLogo.className='podium-team-logo';teamLogo.setAttribute('aria-label','Equipo ganador: '+(favoriteBrandInfo(winningBrand)?.[1]||'Porsche'));card.querySelector('.podium-body').appendChild(teamLogo);const logo=createBrandLogo(winningBrand,'podium-winner-logo');if(logo)teamLogo.appendChild(logo);
+   if(d.favorite_brand){
+    const favoriteBrand=d.favorite_brand;
+    const favoriteInfo=favoriteBrandInfo(favoriteBrand);
+    const teamLogo=document.createElement('div');teamLogo.className='podium-team-logo';
+    teamLogo.setAttribute('aria-label','Marca favorita: '+(favoriteInfo?.[1]||favoriteBrand));
+    const logo=createBrandLogo(favoriteBrand,'podium-winner-logo');
+    if(logo){teamLogo.appendChild(logo);card.querySelector('.podium-body').appendChild(teamLogo)}
    }
    if(d.photo_path){
     const photo=card.querySelector('.podium-photo'),placeholder=photo.querySelector('.photo-placeholder');
