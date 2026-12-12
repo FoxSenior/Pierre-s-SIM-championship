@@ -23,3 +23,6 @@ Standalone iRacing hot-lap leaderboard with three separate championships:
 ## Security
 The browser includes only the publishable key. Never publish a Supabase secret or service_role key.
 Keep this project separate from Sindicato in Thailand and 360Travels.
+
+## Circuit-map attribution
+The Red Bull Ring Grand Prix outline in `assets/red-bull-ring.svg` is adapted from [julesr0y/f1-circuits-svg](https://github.com/julesr0y/f1-circuits-svg), file `circuits/minimal/black/spielberg-3.svg`, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The outline was restyled for this site.
