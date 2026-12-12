@@ -67,6 +67,35 @@
 .admin{margin-top:30px;background:#1a1a21;border:1px solid #414149}.admin-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px}.admin-head h3{font-size:13px;letter-spacing:.12em;margin:0}.admin-content{display:none;border-top:1px solid #414149;padding:18px}.admin.open .admin-content{display:block}.btn{border:1px solid #55555d;background:#292932;color:white;border-radius:3px;padding:9px 13px;font-size:11px;letter-spacing:.06em;font-weight:900;text-transform:uppercase;cursor:pointer}.btn:hover{filter:brightness(1.2)}.btn.red{background:var(--red);border-color:var(--red)}.btn.danger{border-color:#9c3935;color:#ffaaa5}.authbox{background:#22222b;padding:14px;border-left:3px solid var(--red);margin-bottom:18px}.authbox strong{font-size:12px;letter-spacing:.1em}.authbox p{margin:5px 0 12px;color:#c0c0c7;font-size:12px}.authline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.authline input,.field input,.field select,.edit-row input,.edit-row select{background:#101016;border:1px solid #464650;color:white;border-radius:3px;padding:10px;font:inherit;min-width:0}.authline input{flex:1;min-width:230px}.form-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr 1.1fr .65fr .9fr .7fr auto;gap:9px;align-items:end}.field label{display:block;color:#aaa;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;margin-bottom:6px}.field input,.field select{width:100%}.help{font-size:11px;color:#aaa;margin:9px 0 17px}.settings{border-top:1px solid #414149;margin-top:18px;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:750px}.edit-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 10px}.edit-title h4{margin:0;font-size:12px;letter-spacing:.12em}.edit-row{display:grid;grid-template-columns:1fr 1fr 145px 115px 130px 160px 54px auto;gap:7px;padding:8px 0;border-bottom:1px solid #33333b;align-items:center}.edit-row input[type=color],.field input[type=color]{height:40px;padding:3px;cursor:pointer}.edit-actions{display:flex;gap:6px}.small{padding:7px 9px;font-size:9px}.photo-upload-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0 12px 8px;border-bottom:1px solid #33333b}.photo-upload-row input[type=file]{max-width:260px;color:#bbb;font-size:11px}.photo-upload-row .photo-status{font-size:10px;color:#aaa;min-width:100px}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:23px;color:#85858e;font-size:10px;letter-spacing:.05em}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#242b27;border:1px solid #3c7958;color:#dcffe9;padding:10px 15px;opacity:0;pointer-events:none;transition:.2s;font-size:12px}.toast.show{opacity:1}
 @media(max-width:850px){.form-grid{grid-template-columns:1fr 1fr}.form-grid button{grid-column:1/-1}.edit-row{grid-template-columns:1fr 1fr}.edit-row select{grid-column:auto}.edit-actions{grid-column:1/-1}.meta{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
 @media(max-width:600px){.wrap{padding:14px 12px 40px}.top small{display:none}.hero{padding:26px 0 20px}.hero h1{font-size:29px}.form-grid{grid-template-columns:1fr 1fr}.form-grid .field:first-child,.form-grid .field:nth-child(2){grid-column:auto}.settings{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:7px}.admin-content{padding:12px}.authline input{min-width:100%}.podium-grid{grid-template-columns:min(100%,310px);justify-content:center;gap:16px}.podium-card,.podium-card.p1,.podium-card.p2,.podium-card.p3{grid-column:1;grid-row:auto;width:100%;height:460px;transform:none}.podium-card.p1{order:1}.podium-card.p2{order:2}.podium-card.p3{order:3}.podium-body{flex-basis:88px}.podium-team-logo{flex-basis:62px;width:62px;height:60px;margin-left:5px}.podium-team-logo .brand-logo-small{width:58px;height:54px}.edit-row{grid-template-columns:1fr 1fr}.edit-row input,.edit-row select{width:100%}}
+
+/* Secondary F1 archive: deliberately tucked inside Race Control. */
+.legacy-entry{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:12px;border-top:1px solid #33333b}
+.legacy-link{border:0;background:transparent;color:#92929d;padding:5px 0;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.legacy-link:hover{color:#fff}
+.legacy-entry span{font-size:10px;color:#777780}
+.legacy-panel{margin-top:13px;padding:16px;background:#14141b;border:1px solid #414149}
+.legacy-panel[hidden]{display:none}
+.legacy-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.legacy-head h4{margin:0;color:#eee;font-size:13px;letter-spacing:.13em}
+.legacy-kicker{display:block;color:#8e8e99;font-size:9px;font-weight:900;letter-spacing:.16em;margin-bottom:6px}
+.legacy-description{margin:0 0 16px;color:#9e9ea7;font-size:11px;line-height:1.55}
+.legacy-form-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr 1.2fr .65fr .95fr auto;gap:8px;align-items:end}
+.legacy-form-grid .field input,.legacy-form-grid .field select{width:100%}
+.legacy-region-field{margin-top:7px}
+.legacy-summary{margin:14px 0 8px;color:#aaa;font-size:10px;letter-spacing:.1em;font-weight:900}
+.legacy-table-wrap{overflow-x:auto}
+.legacy-table{width:100%;min-width:740px;border-collapse:collapse;font-size:11px}
+.legacy-table th{text-align:left;color:#9999a4;font-size:9px;letter-spacing:.12em;padding:9px 7px;border-bottom:1px solid #45454f}
+.legacy-table td{padding:7px;border-bottom:1px solid #303039;vertical-align:middle}
+.legacy-table input,.legacy-table select{width:100%;min-width:0;background:#101016;border:1px solid #464650;color:#fff;border-radius:3px;padding:8px;font:inherit}
+.legacy-driver-fields{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:180px}
+.legacy-nationality{display:grid;gap:5px;min-width:126px}
+.legacy-nationality select+select{font-size:10px}
+.legacy-actions{display:flex;gap:5px;white-space:nowrap}
+.legacy-actions .btn{padding:7px 8px;font-size:9px}
+.legacy-count{color:#fff;font-weight:900}
+@media(max-width:850px){.legacy-form-grid{grid-template-columns:1fr 1fr}.legacy-form-grid button{grid-column:1/-1}}
+@media(max-width:600px){.legacy-panel{padding:11px}.legacy-entry{align-items:flex-start;flex-direction:column;gap:4px}.legacy-form-grid{grid-template-columns:1fr 1fr}.legacy-head{align-items:flex-start}}
 </style>
 </head>
 <body><main class="wrap">
@@ -104,6 +133,23 @@
 </div><p class="help">Introduce 1 minuto y 58.420 segundos para registrar 1:58.420. El apellido es opcional y aparecerá en negrita. Si el piloto ya existe, se actualizará su tiempo.</p>
 <div class="settings"><div class="field"><label for="track">Circuito / configuración</label><input id="track" value="Autodromo Nazionale Monza"></div><div class="field"><label for="car">Coche</label><input id="car" value="Porsche 718 Cayman GT4 Clubsport"></div></div>
 <div class="edit-title"><h4>GESTIONAR PARTICIPANTES</h4><div class="edit-actions"><button class="btn small" id="export">Exportar CSV</button><button class="btn danger small" id="reset">Vaciar ranking</button></div></div><div id="editList"></div>
+<div class="legacy-entry"><button class="legacy-link" id="openLegacyF1" type="button">Abrir archivo histórico · F1</button><span>Registros antiguos · independiente de los campeonatos actuales</span></div>
+<section class="legacy-panel" id="legacyPanel" hidden>
+ <div class="legacy-head"><div><span class="legacy-kicker">PRIVATE TIMING ARCHIVE</span><h4>F1 · HISTÓRICO</h4></div><button class="btn small" id="closeLegacyF1" type="button">Cerrar ×</button></div>
+ <p class="legacy-description">Aquí puedes conservar los tiempos de la antigua clasificación de F1. Estos registros quedan separados de las tres categorías actuales y no alteran sus rankings.</p>
+ <div class="legacy-form-grid">
+  <div class="field"><label for="legacyName">Nombre</label><input id="legacyName" maxlength="32" placeholder="Ej. Carlos"></div>
+  <div class="field"><label for="legacySurname">Apellido</label><input id="legacySurname" maxlength="48" placeholder="Ej. Sainz"></div>
+  <div class="field"><label for="legacyBrand">Marca / equipo</label><select id="legacyBrand"><option value="">Seleccionar marca</option></select></div>
+  <div class="field"><label for="legacyCountry">Nacionalidad</label><select id="legacyCountry"><option value="">Seleccionar país</option></select><div class="legacy-region-field" id="legacyRegionField" style="display:none"><select id="legacyRegion" aria-label="Comunidad autónoma"></select></div></div>
+  <div class="field"><label for="legacyMinutes">Minutos</label><input id="legacyMinutes" type="number" min="0" max="59" placeholder="1"></div>
+  <div class="field"><label for="legacySeconds">Segundos.milisegundos</label><input id="legacySeconds" placeholder="23.456" inputmode="decimal"></div>
+  <button class="btn red" id="legacyAdd" type="button">Añadir tiempo</button>
+ </div>
+ <p class="help">Formato del tiempo: 1 minuto y 23.456 segundos. Puedes registrar pilotos que no estén en los campeonatos actuales.</p>
+ <div class="legacy-summary">REGISTROS F1 · <span class="legacy-count" id="legacyCount">0</span> PILOTOS</div>
+ <div class="legacy-table-wrap"><table class="legacy-table"><thead><tr><th>POS</th><th>PILOTO</th><th>MARCA</th><th>NACIONALIDAD</th><th>BEST LAP</th><th>ACCIONES</th></tr></thead><tbody id="legacyRows"><tr><td class="empty" colspan="6">Todavía no hay tiempos históricos.</td></tr></tbody></table></div>
+</section>
 </div></div></section>
 <footer class="footer"><span>PIERRE'S SIM CHAMPIONSHIP · RACE TIMING</span><span>GAP calculado automáticamente en milisegundos</span></footer>
 </main><div class="toast" id="toast">Cambios guardados</div>
@@ -232,6 +278,7 @@ function render(){
  $('editor').style.display=isAdmin?'block':'none';$('logout').style.display=isAdmin?'inline-block':'none';$('sendMagicLink').style.display=isAdmin?'none':'inline-block';
  $('authStatus').textContent=isAdmin?'Sesión iniciada como '+ADMIN+'. Puedes editar el campeonato.':'La clasificación es pública. La edición está reservada a '+ADMIN+'.';
  if(isAdmin)renderEdit();
+ renderLegacyF1();
 }
 async function load(){
  const [s,d]=await Promise.all([db.from('championship_settings').select('*').eq('id',1).maybeSingle(),db.from('drivers').select('*')]);
@@ -262,8 +309,64 @@ function renderEdit(){
   photoRow.append(file,upload,status);box.appendChild(photoRow);
  });
 }
+function renderLegacyF1(){
+ const body=$('legacyRows');if(!body)return;body.innerHTML='';
+ const records=state.drivers.filter(d=>d.series==='f1-archive').sort((a,b)=>a.ms-b.ms||a.name.localeCompare(b.name));
+ $('legacyCount').textContent=String(records.length);
+ if(!records.length){body.innerHTML='<tr><td class="empty" colspan="6">Todavía no hay tiempos históricos.</td></tr>';return}
+ records.forEach((d,i)=>{
+  const tr=document.createElement('tr');
+  const pos=document.createElement('td');pos.textContent=String(i+1);pos.style.fontWeight='900';
+  const pilot=document.createElement('td');const names=document.createElement('div');names.className='legacy-driver-fields';
+  const name=document.createElement('input');name.value=d.name||'';name.maxLength=32;name.setAttribute('aria-label','Nombre');
+  const surname=document.createElement('input');surname.value=d.surname||'';surname.maxLength=48;surname.placeholder='Apellido';surname.setAttribute('aria-label','Apellido');
+  names.append(name,surname);pilot.appendChild(names);
+  const brandCell=document.createElement('td');const brand=makeBrandSelect(d.favorite_brand);brandCell.appendChild(brand);
+  const countryCell=document.createElement('td');const national=document.createElement('div');national.className='legacy-nationality';
+  const country=document.createElement('select');country.setAttribute('aria-label','Nacionalidad');
+  countryListData.forEach(v=>{const o=document.createElement('option');o.value=v[0];o.textContent=v[1];country.appendChild(o)});country.value=d.country||'es';
+  const region=document.createElement('select');region.setAttribute('aria-label','Comunidad autónoma');regionList.forEach(v=>{const o=document.createElement('option');o.value=v[0];o.textContent=v[1];region.appendChild(o)});
+  region.value=d.region||'baleares';region.style.display=country.value==='es'?'block':'none';
+  country.onchange=()=>{region.style.display=country.value==='es'?'block':'none';if(country.value==='es'&&!region.value)region.value='baleares'};
+  national.append(country,region);countryCell.appendChild(national);
+  const timeCell=document.createElement('td');const time=document.createElement('input');time.value=format(d.ms);time.setAttribute('aria-label','Mejor tiempo');timeCell.appendChild(time);
+  const actionsCell=document.createElement('td');const actions=document.createElement('div');actions.className='legacy-actions';
+  const save=document.createElement('button');save.className='btn small';save.textContent='Guardar';save.onclick=async()=>{
+   if(!isAdmin)return;const ms=parseFormatted(time.value),nm=name.value.trim(),ct=country.value;
+   if(!nm||ms==null||!ct){notify('Revisa nombre, nacionalidad y tiempo');return}
+   const value={name:nm,surname:surname.value.trim(),favorite_brand:brand.value||null,best_ms:ms,country:ct,region:ct==='es'?(region.value||'baleares'):null};
+   const res=await db.from('drivers').update(value).eq('id',d.id);
+   if(res.error){console.error(res.error);notify('No se pudo guardar');return}
+   state.drivers=state.drivers.map(x=>x.id===d.id?{...x,...value,ms,series:'f1-archive'}:x);renderLegacyF1();notify('Tiempo histórico actualizado');
+  };
+  const del=document.createElement('button');del.className='btn danger small';del.textContent='Borrar';del.onclick=async()=>{
+   if(!isAdmin||!confirm('¿Eliminar el registro histórico de '+d.name+'?'))return;
+   const res=await db.from('drivers').delete().eq('id',d.id);if(res.error){notify('No se pudo eliminar');return}
+   state.drivers=state.drivers.filter(x=>x.id!==d.id);renderLegacyF1();notify('Registro histórico eliminado');
+  };
+  actions.append(save,del);actionsCell.appendChild(actions);
+  tr.append(pos,pilot,brandCell,countryCell,timeCell,actionsCell);body.appendChild(tr);
+ });
+}
 function parseFormatted(v){const m=String(v).trim().match(/^(\d+):([0-5]?\d)(?:\.(\d{1,3}))?$/);if(!m)return null;return Number(m[1])*60000+Number(m[2])*1000+Number((m[3]||'').padEnd(3,'0'))}
 function sessionChanged(session){isAdmin=session?.user?.email?.toLowerCase()===ADMIN;render()}
+$('openLegacyF1').onclick=()=>{const panel=$('legacyPanel');panel.hidden=!panel.hidden;if(!panel.hidden){renderLegacyF1();panel.scrollIntoView({behavior:'smooth',block:'start'})}};
+$('closeLegacyF1').onclick=()=>{$('legacyPanel').hidden=true};
+countryListData.forEach(v=>{const o=document.createElement('option');o.value=v[0];o.textContent=v[1];$('legacyCountry').appendChild(o)});
+brandList.forEach(v=>{const o=document.createElement('option');o.value=v[0];o.textContent=v[1];$('legacyBrand').appendChild(o)});
+regionList.forEach(v=>{const o=document.createElement('option');o.value=v[0];o.textContent=v[1];$('legacyRegion').appendChild(o)});$('legacyRegion').value='baleares';
+$('legacyCountry').onchange=()=>{$('legacyRegionField').style.display=$('legacyCountry').value==='es'?'block':'none'};
+$('legacyAdd').onclick=async()=>{
+ if(!isAdmin)return;
+ const name=$('legacyName').value.trim(),surname=$('legacySurname').value.trim(),favorite_brand=$('legacyBrand').value,ms=parse($('legacyMinutes').value,$('legacySeconds').value),country=$('legacyCountry').value,region=country==='es'?$('legacyRegion').value:null;
+ if(!name||ms==null||!country||!favorite_brand){notify('Introduce nombre, marca, nacionalidad y tiempo válido');return}
+ const existing=state.drivers.find(x=>x.series==='f1-archive'&&x.name.toLowerCase()===name.toLowerCase()&&(x.surname||'').toLowerCase()===surname.toLowerCase());
+ let result;if(existing)result=await db.from('drivers').update({name,surname,favorite_brand,best_ms:ms,country,region}).eq('id',existing.id);
+ else result=await db.from('drivers').insert({name,surname,favorite_brand,best_ms:ms,country,region,podium_color:'#00e5ff',series:'f1-archive'});
+ if(result.error){console.error(result.error);notify('No se pudo guardar. Comprueba la migración de Supabase.');return}
+ $('legacyName').value='';$('legacySurname').value='';$('legacyBrand').value='';$('legacyMinutes').value='';$('legacySeconds').value='';
+ await load();$('legacyPanel').hidden=false;renderLegacyF1();notify(existing?'Tiempo histórico actualizado':'Tiempo histórico añadido');
+};
 $('tabMonza').onclick=()=>setSeries('monza');$('tabSilverstone').onclick=()=>setSeries('silverstone');$('tabFormula3').onclick=()=>setSeries('formula3');
 $('toggleAdmin').onclick=()=>{$('admin').classList.toggle('open');$('toggleAdmin').textContent=$('admin').classList.contains('open')?'Cerrar panel −':'Abrir panel +'};
 $('sendMagicLink').onclick=async()=>{const {error}=await db.auth.signInWithOtp({email:ADMIN,options:{emailRedirectTo:APP_URL}});if(error){$('authStatus').textContent=error.message;return} $('authStatus').textContent='Enlace enviado a '+ADMIN+'. Revisa tu correo.'};
