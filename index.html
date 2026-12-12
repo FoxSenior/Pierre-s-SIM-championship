@@ -148,7 +148,7 @@ function createBrandLogo(code,extraClass=''){
  if(!brand)return null;
  const img=document.createElement('img');
  const local=localBrandAssets[code];
- img.className='brand-logo-small'+(brand[5]==='wordmark'?' is-wordmark':'')+(code==='porsche'?' is-crest':'')+(local?' '+local.className:'')+(extraClass?' '+extraClass:'');
+ img.className='brand-logo-small'+(brand[5]==='wordmark'?' is-wordmark':'')+(code==='porsche'?' is-crest':'')+(code==='mini'?' is-white-mark':'')+(local?' '+local.className:'')+(extraClass?' '+extraClass:'');
  img.alt=brand[1];img.title=brand[1];img.dataset.brandCode=code;img.loading='eager';img.decoding='async';img.draggable=false;
  img.style.background='transparent';
  if(code==='porsche'){
