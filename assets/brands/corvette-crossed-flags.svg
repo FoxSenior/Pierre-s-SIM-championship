@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <defs><pattern id="check" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#f4f4f4"/><path fill="#16181d" d="M0 0h6v6H0zm6 6h6v6H6z"/></pattern></defs>
+ <path d="M46 51 24 92" fill="none" stroke="#c7cbd0" stroke-width="4" stroke-linecap="round"/>
+ <path d="m8 17 42-8-4 35-41 8z" fill="url(#check)" stroke="#d7dbe0" stroke-width="2"/>
+ <path d="m54 8 39 13-4 31-41-12z" fill="#c82127" stroke="#d7dbe0" stroke-width="2"/>
+ <path d="m50 51 40 41" fill="none" stroke="#c7cbd0" stroke-width="4" stroke-linecap="round"/>
+ <path fill="#e1c66c" stroke="#17191e" stroke-width="1.5" d="m59 24 17-3 6 6-17 3 17 3-6 6-17-3-7-6z"/>
+</svg>
