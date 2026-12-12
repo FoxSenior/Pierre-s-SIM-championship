@@ -83,6 +83,6 @@ where id = 1 and (formula3_car is null or btrim(formula3_car) = '');
 alter table public.drivers drop constraint if exists drivers_series_rule;
 alter table public.drivers
   add constraint drivers_series_rule
-  check (series in ('monza','silverstone','formula3'));
+  check (series in ('monza','silverstone','formula3','f1-archive'));
 
 notify pgrst, 'reload schema';
