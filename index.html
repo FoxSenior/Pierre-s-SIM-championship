@@ -46,6 +46,7 @@
 const SUPABASE_URL='https://wqpmeaxqkusflnkkfzss.supabase.co';
 const SUPABASE_KEY='sb_publishable_ld9NtBvEojhyUDZDnTS4hQ_-SyfzNWr';
 const ADMIN='foxseniorty@gmail.com';
+const APP_URL='https://foxsenior.github.io/Pierre-s-SIM-championship/';
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const defaults={track:'Autodromo Nazionale Monza',car:'Porsche 718 Cayman GT4 Clubsport'};
 const regionList=[['andalucia','Andalucía','Flag of Andalucía.svg'],['aragon','Aragón','Flag of Aragon.svg'],['asturias','Asturias','Flag of Asturias.svg'],['baleares','Islas Baleares','Flag of the Balearic Islands.svg'],['canarias','Canarias','Flag of the Canary Islands.svg'],['cantabria','Cantabria','Flag of Cantabria.svg'],['castilla-la-mancha','Castilla-La Mancha','Flag of Castilla-La Mancha.svg'],['castilla-y-leon','Castilla y León','Flag of Castilla y León.svg'],['cataluna','Cataluña','Flag of Catalonia.svg'],['extremadura','Extremadura','Flag of Extremadura.svg'],['galicia','Galicia','Flag of Galicia.svg'],['la-rioja','La Rioja','Flag of La Rioja.svg'],['madrid','Comunidad de Madrid','Flag of the Community of Madrid.svg'],['murcia','Región de Murcia','Flag of the Region of Murcia.svg'],['navarra','Navarra','Flag of Navarre.svg'],['pais-vasco','País Vasco','Flag of the Basque Country.svg'],['valencia','Comunidad Valenciana','Flag of the Valencian Community.svg']];
@@ -91,7 +92,7 @@ function renderEdit(){
 function parseFormatted(v){const m=String(v).trim().match(/^(\d+):([0-5]?\d)(?:\.(\d{1,3}))?$/);if(!m)return null;return Number(m[1])*60000+Number(m[2])*1000+Number((m[3]||'').padEnd(3,'0'))}
 function sessionChanged(session){isAdmin=session?.user?.email?.toLowerCase()===ADMIN;render()}
 $('toggleAdmin').onclick=()=>{$('admin').classList.toggle('open');$('toggleAdmin').textContent=$('admin').classList.contains('open')?'Cerrar panel −':'Abrir panel +'};
-$('sendMagicLink').onclick=async()=>{const {error}=await db.auth.signInWithOtp({email:ADMIN,options:{emailRedirectTo:location.href}});if(error){$('authStatus').textContent=error.message;return} $('authStatus').textContent='Enlace enviado a '+ADMIN+'. Revisa tu correo.'};
+$('sendMagicLink').onclick=async()=>{const {error}=await db.auth.signInWithOtp({email:ADMIN,options:{emailRedirectTo:APP_URL}});if(error){$('authStatus').textContent=error.message;return} $('authStatus').textContent='Enlace enviado a '+ADMIN+'. Revisa tu correo.'};
 $('logout').onclick=async()=>{await db.auth.signOut();notify('Sesión cerrada')};
 $('country').onchange=()=>{$('regionField').style.display=$('country').value==='es'?'block':'none'};
 regionList.forEach(v=>{const o=document.createElement('option');o.value=v[0];o.textContent=v[1];$('region').appendChild(o)});$('region').value='baleares';$('country').value='';$('regionField').style.display='none';
