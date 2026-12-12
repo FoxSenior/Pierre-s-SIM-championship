@@ -27,3 +27,11 @@ Keep this project separate from Sindicato in Thailand and 360Travels.
 
 ## Circuit-map attribution
 The Red Bull Ring Grand Prix outline in `assets/red-bull-ring.svg` is adapted from [julesr0y/f1-circuits-svg](https://github.com/julesr0y/f1-circuits-svg), file `circuits/minimal/black/spielberg-3.svg`, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The outline was restyled for this site.
+
+
+## F1 24 Historical Archive
+
+- Open the independent F1 24 archive from the **F1 24** button in the site header. It opens in a new browser tab.
+- The archive displays a Top 3 podium with driver photos and the full qualifying classification.
+- Admins can add/edit historical times and upload driver photos from the F1 24 page.
+- The Supabase Auth redirect allowlist must include `https://foxsenior.github.io/Pierre-s-SIM-championship/f1-24.html` for the magic link to return to the archive page.
