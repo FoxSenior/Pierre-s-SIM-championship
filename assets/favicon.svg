@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Pierre's SIM Championship</title>
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff352e"/>
+      <stop offset="1" stop-color="#bd0000"/>
+    </linearGradient>
+    <clipPath id="round"><rect x="2" y="2" width="60" height="60" rx="13"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="64" height="64" fill="#14141a"/>
+    <path d="M0 49 64 20v44H0Z" fill="#1e1e26"/>
+    <path d="M5 8h54" stroke="#484851" stroke-width="1.5" opacity=".8"/>
+    <path d="M13 51V13h20c11 0 17 5 17 14S44 42 33 42H23v9Zm10-18h9c5 0 8-2 8-6s-3-6-8-6h-9Z" fill="#f7f7f8"/>
+    <path d="m43 52 9-9h12v9Z" fill="url(#red)"/>
+    <path d="M47 48h4v4h-4zm8 0h4v4h-4z" fill="#fff"/>
+    <path d="M51 43h4v4h-4zM59 43h4v4h-4z" fill="#fff"/>
+    <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#55545d" stroke-width="1.5"/>
+  </g>
+</svg>
